@@ -30,7 +30,8 @@
   color-scheme:dark;
 }
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;margin:0}
+body{height:100dvh}
 body{background:var(--ink);color:var(--fg);font:14px/1.5 var(--body);padding-left:0;padding-right:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#141a3a 0%,#07080f 70%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -462,7 +463,7 @@ const GLY={P:'♙',N:'♘',B:'♗',R:'♖',Q:'♕',K:'♔',p:'♟︎',n:'♞',b:
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const store={get(k,d){try{const v=localStorage.getItem('prismate_'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('prisma_'+k,v)}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem('prisma_'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('prisma_'+k,v)}catch(e){}}};
 
 /* ---------- niveles y estilos ---------- */
 const LEVELS=[
@@ -1595,7 +1596,7 @@ function goMenu(){
 function setMe(c,pvp){ const w=c===0, n=SKINS[skinKey]; $('meCard').classList.toggle('dark',!w); $('meBadge').textContent=pvp?'Abajo':'Tu lado'; $('meName').textContent=pvp?'Blancas':'Mis piezas'; $('meSide').textContent=pvp?'Las blancas empiezan; las negras juegan desde arriba.':'Juegas con las '+(w?'blancas (cristal), abajo.':'negras (obsidiana). La cámara ya las muestra abajo.'); $('oppName').textContent=pvp?'Negras':'Computadora' }
 function updateHolos(mode,human){
   hideHolos();
-  if(mode==='ai'){ setHolo(human===0?'w':'b','TU LADO',human===0?'BLANCAS · CRISTAL':'NEGRAS · OBSIDIANA',true) }
+  if(mode==='ai'){ setHolo(human===0?'w':'b','TU LADO',(human===0?'BLANCAS · ':'NEGRAS · ')+SKINS[skinKey].n.split(' ')[0].toUpperCase(),true) }
   else if(mode==='pvp'){ setHolo('w','BLANCAS','JUEGAN ABAJO',true); setHolo('b','NEGRAS','JUEGAN ARRIBA',true) }
 }
 function startGame(mode,opts={}){
